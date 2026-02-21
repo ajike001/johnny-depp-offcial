@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Johnny Depp | Official</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0a0a0a;
+    color:#fff;
+    font-family:'Montserrat', sans-serif;
+    overflow-x:hidden;
+}
+
+/* NAVIGATION */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(12px);
+    z-index:1000;
+}
+
+nav h2{
+    font-family:'Cinzel', serif;
+    letter-spacing:3px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#fff;
+    font-weight:600;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#d4af37;
+}
+
+/* HERO */
+header{
+    height:100vh;
+    background:url('https://cdn.amomama.com/b1ac6fa0add32149d17d7fc17432d703.jpg') center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+}
+
+header::after{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(to bottom, rgba(0,0,0,0.6), #0a0a0a);
+}
+
+.hero{
+    position:relative;
+    z-index:2;
+    animation:fadeIn 2s ease forwards;
+}
+
+.hero h1{
+    font-size:4rem;
+    font-family:'Cinzel', serif;
+    letter-spacing:6px;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:1.2rem;
+    opacity:0.8;
+}
+
+.btn{
+    margin-top:40px;
+    padding:15px 40px;
+    border:2px solid #d4af37;
+    color:#d4af37;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#d4af37;
+    color:#000;
+}
+
+/* SECTIONS */
+section{
+    padding:100px 60px;
+    text-align:center;
+}
+
+h2{
+    font-family:'Cinzel', serif;
+    font-size:2.5rem;
+    margin-bottom:50px;
+    color:#d4af37;
+}
+
+/* MOVIES GRID */
+.movies{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:40px;
+}
+
+.card{
+    background:#111;
+    border-radius:15px;
+    overflow:hidden;
+    transition:0.4s;
+    cursor:pointer;
+    position:relative;
+}
+
+.card img{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+}
+
+.card:hover{
+    transform:translateY(-15px);
+    box-shadow:0 20px 40px rgba(212,175,55,0.3);
+}
+
+.card h3{
+    padding:20px;
+}
+
+/* TRAILER MODAL */
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+
+.modal iframe{
+    width:80%;
+    height:60%;
+}
+
+.modal.active{
+    display:flex;
+}
+
+/* FOOTER */
+footer{
+    background:#111;
+    padding:40px;
+    text-align:center;
+    color:#777;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    nav{
+        padding:15px 20px;
+    }
+    .hero h1{
+        font-size:2.5rem;
+    }
+    section{
+        padding:80px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>Johnny Depp</h2>
+    <ul>
+        <li><a href="#movies">Movies</a></li>
+        <li><a href="#vip">vip</a></li>
+        <li><a href="#appearances">Appearances</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<header>
+    <div class="hero">
+        <h1>JOHNNY DEPP</h1>
+        <p>Actor • Producer • Performer</p>
+        <a href="#movies" class="btn">EXPLORE FILMS</a>
+    </div>
+</header>
+
+<section id="movies">
+  <h2>Featured Films</h2>
+  <div class="movies">
+    <div class="card" onclick="openTrailer()">
+      <img src="https://www.pngkit.com/png/full/836-8365211_johnny-depp-pirates-of-the-caribbean.png">
+      <h3>Pirates of the Caribbean</h3>
+    </div>
+    <div class="card" onclick="openTrailer()">
+      <img src="https://www.pngkit.com/png/full/166-1668504_alice-in-wonderland-movie-fan-fan-tim-burton.png">
+      <h3>Alice in Wonderland</h3>
+    </div>
+    <div class="card" onclick="openTrailer()">
+      <img src="https://www.pngkit.com/png/full/927-9278026_edward-scissorhands-black-wig-edward-scissorhands.png">
+      <h3>Edward Scissorhands</h3>
+    </div>
+  </div>
+</section>
+
+<section id="appearances">
+    <h2>Recent Film Appearances</h2>
+    <p>2023 — Jeanne du Barry</p>
+    <p>2020 — Minamata</p>
+    <p>2018 — Fantastic Beasts</p>
+</section>
+
+<section id="contact">
+    <h2>Connect</h2>
+    <p>
+        <a href="https://wa.me/+13175867291" target="_blank" class="social-button whatsapp-button">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+        </a>
+        <a href="https://t.me/Jdeppjohnnydepp" target="_blank" class="social-button telegram-button">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram">
+        </a>
+        <a href="https://www.facebook.com/share/189uctfGTU/?mibextid=wwXIfr" target="_blank" class="social-button facebook-button">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Facebook_Logo.png" alt="Facebook">
+        </a>
+    </p>
+</section>
+
+<style>
+/* Base style for all social buttons */
+.social-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin: 10px;
+    border-radius: 50%;
+    background-color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Make icons responsive inside buttons */
+.social-button img {
+    width: 35px;
+    height: 35px;
+}
+
+/* Hover effects */
+.social-button:hover {
+    transform: scale(1.1);
+}
+
+/* Platform-specific accent rings */
+.whatsapp-button {
+    border: 3px solid #25D366;
+}
+.telegram-button {
+    border: 3px solid #0088cc;
+}
+.facebook-button {
+    border: 3px solid #1877F2;
+}
+
+/* Optional: center the whole section */
+#contact {
+    text-align: center;
+    margin: 30px 0;
+}
+
+#contact h2 {
+    font-family: Arial, sans-serif;
+    color: white;
+    margin-bottom: 20px;
+}
+</style>
+
+
+<section id="vip">
+    <!-- ================= CINEMATIC VIP BUTTON ================= -->
+
+<div class="vip-box">
+    <h1></h1>
+    <!-- ================= VIP SECTION ================= -->
+<section id="vip">
+    <a href="nnnn.html" class="vip-btn">
+        <span>GET VIP</span>
+    </a>
+</section>
+
+<style>
+/* ================= VIP SECTION ================= */
+#vip{
+    padding:120px 20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:radial-gradient(circle at top, #111, #000);
+}
+
+/* ================= VIP BUTTON ================= */
+.vip-btn{
+    position:relative;
+    padding:22px 70px;
+    font-family:'Cinzel', serif;
+    font-size:22px;
+    letter-spacing:4px;
+    text-decoration:none;
+    color:#000;
+    background:linear-gradient(45deg,#d4af37,#f5e6a6,#d4af37);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:
+        0 0 20px rgba(212,175,55,0.6),
+        0 0 60px rgba(212,175,55,0.4);
+    transition:0.4s ease;
+}
+
+/* TEXT ABOVE EFFECTS */
+.vip-btn span{
+    position:relative;
+    z-index:2;
+}
+
+/* GOLD SHIMMER EFFECT */
+.vip-btn::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:120%;
+    height:100%;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.7),
+        transparent
+    );
+    transition:0.6s;
+}
+
+.vip-btn:hover::before{
+    left:120%;
+}
+
+/* HOVER EFFECT */
+.vip-btn:hover{
+    transform:scale(1.08);
+    box-shadow:
+        0 0 30px rgba(212,175,55,0.9),
+        0 0 80px rgba(212,175,55,0.6);
+}
+
+/* MOBILE */
+@media(max-width:600px){
+    .vip-btn{
+        font-size:18px;
+        padding:18px 45px;
+    }
+}
+</style>
+</div>
+
+</body>
+</html>
+
+<footer>
+© 2026 Johnny Depp. Designed in Cinematic Style.
+</footer>
+
+<!-- TRAILER MODAL -->
+<div class="modal" id="trailerModal" onclick="closeTrailer()">
+    <iframe src="https://www.youtube.com/embed/naQr0uTrH_s" 
+    frameborder="0" allowfullscreen></iframe>
+</div>
+
+<script>
+function openTrailer(){
+    document.getElementById('trailerModal').classList.add('active');
+}
+function closeTrailer(){
+    document.getElementById('trailerModal').classList.remove('active');
+}
+</script>
+
+</body>
+</html>
